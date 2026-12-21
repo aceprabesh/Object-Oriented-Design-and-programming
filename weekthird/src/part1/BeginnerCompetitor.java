@@ -5,5 +5,5 @@ public class BeginnerCompetitor extends SportCompetitor {
         super(id, n, "Beginner", country, scores);
     }
     @Override
-    public double getOverallScore() { return super.getOverallScore(); }   // plain average
+    public double getOverallScore() { return super.getOverallScore() * 0.9; }   // 10% beginner penalty
 }

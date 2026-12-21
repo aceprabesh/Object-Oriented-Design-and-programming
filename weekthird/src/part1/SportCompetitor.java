@@ -45,15 +45,18 @@ public class SportCompetitor {
         return sum / scores.length;
     }
 
-    /** Overload 2: weighted average, weight depends on level. */
+    /** Overload 2: weighted average. Later scores weigh more; the extra weight grows with level. */
     public double getOverallScore(boolean weighted) {
-        double avg = getOverallScore();
-        if (!weighted) return avg;
-        switch (level) {
-            case "Beginner":     return avg * 1.0;
-            case "Intermediate": return avg * 1.2;
-            default:             return avg * 1.5;
+        if (!weighted) return getOverallScore();
+        if (scores.length == 0) return 0;
+        double factor = level.equals("Beginner") ? 0.0 : level.equals("Intermediate") ? 0.5 : 1.0;
+        double sum = 0, weightSum = 0;
+        for (int i = 0; i < scores.length; i++) {
+            double w = 1 + i * factor;   // Beginner: equal weights, Advanced: later scores count most
+            sum += scores[i] * w;
+            weightSum += w;
         }
+        return sum / weightSum;
     }
 
     @Override

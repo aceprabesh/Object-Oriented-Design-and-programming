@@ -4,5 +4,5 @@
 /**
  * 
  */
-module Week3 {
+module weekthird {
 }
